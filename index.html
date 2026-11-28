@@ -1,40 +1,98 @@
-<!-- ... existing code ... -->
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ev'ryday Fabrics — Black Friday 2026 Catalogue</title>
+  <meta name="description" content="From the OG of European Brocade and Haute Couture Fabrics. Special Black Friday 2026 Sale (27th Nov – 4th Dec): 10% OFF All Purchases & Up to 20% OFF Selected Fabrics." />
+
+  <!-- Non-blocking Google Fonts so the page renders instantaneously on any network -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+
+  <!-- Resilient Image Fallback Handler (defined in head so it catches early load errors) -->
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ivory: '#FAF7F2',
-            charcoal: '#141414',
-            champagne: '#C5A059',
-            champagneDark: '#A3813E',
-            sand: '#F2ECE1',
-            borderWarm: '#E6DEC8',
-            mutedText: '#5C5852',
-            waGreen: '#167A44',
-            waGreenHover: '#116337'
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
-          }
-        }
+    /**
+     * Cycles through case-insensitive file extensions and subfolder paths on GitHub Pages
+     * (.JPG, .jpeg, .JPEG, images/...) before falling back to a bespoke woven-gold SVG preview.
+     */
+    function handleFabricImgError(img) {
+      var base = img.getAttribute("data-base");
+      var label = img.getAttribute("alt") || base;
+      var step = parseInt(img.getAttribute("data-step") || "0", 10);
+
+      var candidates = [
+        base + ".JPG",
+        base + ".jpeg",
+        base + ".JPEG",
+        "images/" + base + ".jpg",
+        "images/" + base + ".JPG",
+        "images/" + base + ".jpeg",
+        "images/" + base + ".JPEG"
+      ];
+
+      if (step < candidates.length) {
+        img.setAttribute("data-step", String(step + 1));
+        img.src = candidates[step];
+        return;
       }
-    };
+
+      // Final graceful woven-gold SVG placeholder if photo hasn't been uploaded to GitHub yet
+      img.onerror = null;
+      var svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+          '<defs>' +
+            '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0%" stop-color="#F5EFE4"/>' +
+              '<stop offset="100%" stop-color="#E8DEC9"/>' +
+            '</linearGradient>' +
+            '<pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">' +
+              '<path d="M0 12h24M12 0v24" stroke="#B8934A" stroke-opacity="0.16" stroke-width="1"/>' +
+            '</pattern>' +
+          '</defs>' +
+          '<rect width="800" height="600" fill="url(#bg)"/>' +
+          '<rect width="800" height="600" fill="url(#weave)"/>' +
+          '<rect x="36" y="36" width="728" height="528" rx="16" fill="none" stroke="#B8934A" stroke-opacity="0.35" stroke-width="1.5"/>' +
+          '<text x="400" y="292" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#161616">' +
+            label.replace(/&/g, "&amp;") +
+          '</text>' +
+          '<text x="400" y="330" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="2" fill="#9C7A33">' +
+            'EV&#39;RYDAY FABRICS &bull; ' + base + '.jpg' +
+          '</text>' +
+        '</svg>';
+      img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    /**
+     * Fires Meta Pixel 'Contact' event safely when a visitor clicks any WhatsApp CTA button.
+     */
+    function trackWhatsAppContact(selectionName) {
+      try {
+        if (typeof window.fbq === "function") {
+          window.fbq("track", "Contact", {
+            content_name: selectionName || "Black Friday 2026 Catalogue Inquiry",
+            content_category: "Black Friday 2026 Catalogue"
+          });
+        }
+      } catch (err) {
+        // Prevent any tracking error from interrupting WhatsApp navigation
+      }
+    }
   </script>
 
-  <style>
-    body {
-      background-color: #FAF7F2;
-      color: #141414;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-  </style>
-
-  <!-- Meta Pixel Code -->
+  <!-- Meta Pixel Code (ID: 2377114263026153) -->
   <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -47,89 +105,575 @@
     fbq('init', '2377114263026153');
     fbq('track', 'PageView');
   </script>
-  <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=2377114263026153&ev=PageView&noscript=1"
-  /></noscript>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=2377114263026153&ev=PageView&noscript=1"
+      alt=""
+    />
+  </noscript>
   <!-- End Meta Pixel Code -->
+
+  <style>
+    /* =====================================================================
+       BASE RESET & EDITORIAL TYPOGRAPHY
+    ====================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #161616;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       1. HERO SECTION (CREAM / IVORY EDITORIAL HEADER)
+    ====================================================================== */
+    .hero {
+      background-color: #FAF8F4;
+      border-bottom: 1px solid #ECE8E0;
+      padding: 48px 20px 54px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Brand Lockup: 3 Champagne-Gold Bars + Italic Serif Wordmark */
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .brand-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .brand-bars span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background-color: #B8934A;
+      border-radius: 2px;
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+      color: #161616;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-size: clamp(0.875rem, 2.2vw, 1rem);
+      color: #57534E;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    /* Dark Charcoal Pill Badge */
+    .sale-badge-wrap {
+      margin-bottom: 20px;
+    }
+
+    .sale-badge {
+      display: inline-block;
+      background-color: #181818;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      line-height: 1.3;
+    }
+
+    /* Main Serif Offer Headline */
+    .main-offer {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 600;
+      font-size: clamp(2.25rem, 6.2vw, 3.35rem);
+      color: #141414;
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    /* Secondary Gold Subheadline */
+    .secondary-offer {
+      font-size: clamp(1.05rem, 2.8vw, 1.25rem);
+      font-weight: 600;
+      color: #9C7A33;
+      margin-bottom: 28px;
+    }
+
+    /* WhatsApp Green Pill Button */
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: #1B7A43;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 14px 30px;
+      border-radius: 9999px;
+      box-shadow: 0 6px 20px rgba(27, 122, 67, 0.22);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .wa-btn:hover {
+      background-color: #156336;
+      box-shadow: 0 8px 24px rgba(27, 122, 67, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .wa-btn:active {
+      transform: scale(0.98);
+    }
+
+    .wa-icon {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       2. MAIN CATALOGUE SECTION (2-COLUMN RESPONSIVE GRID)
+    ====================================================================== */
+    .catalogue-section {
+      background-color: #FFFFFF;
+      padding: 44px 20px 64px;
+    }
+
+    .catalogue-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 599px) {
+      .hero {
+        padding: 38px 16px 42px;
+      }
+
+      .catalogue-section {
+        padding: 32px 16px 48px;
+      }
+
+      .catalogue-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
+
+    /* Individual Fabric Selection Card */
+    .fabric-card {
+      background-color: #FFFFFF;
+      border: 1px solid #ECE8E0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(20, 20, 20, 0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fabric-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(20, 20, 20, 0.07);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #F4EFE6;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .discount-pill {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background-color: #181818;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      border-radius: 9999px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: #161616;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .card-featured {
+      font-size: 0.875rem;
+      color: #57534E;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .card-price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #9C7A33;
+      margin-top: auto;
+      margin-bottom: 16px;
+    }
+
+    .card-wa-btn {
+      width: 100%;
+      padding: 13px 20px;
+      font-size: 14px;
+      box-shadow: 0 4px 14px rgba(27, 122, 67, 0.16);
+    }
+
+    /* =====================================================================
+       3. MINIMAL FOOTER
+    ====================================================================== */
+    .site-footer {
+      background-color: #FAF8F4;
+      border-top: 1px solid #ECE8E0;
+      padding: 40px 20px 48px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .footer-note {
+      font-size: 0.875rem;
+      color: #57534E;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .footer-copy {
+      margin-top: 22px;
+      font-size: 0.78rem;
+      color: #8A847C;
+    }
+  </style>
 </head>
-<body class="bg-ivory text-charcoal font-sans antialiased overflow-x-hidden selection:bg-sand selection:text-charcoal">
+<body>
 
   <!-- =====================================================================
        1. TOP SECTION (HERO)
   ====================================================================== -->
-  <header class="border-b border-borderWarm bg-ivory">
-    <div class="max-w-[560px] mx-auto px-4 sm:px-5 pt-10 pb-11 sm:pt-14 sm:pb-12 text-center">
-<!-- ... existing code ... -->
+  <header class="hero">
+    <div class="hero-inner">
+
+      <!-- Brand Lockup: 3 Gold Bars + Italic Serif Wordmark -->
+      <div class="brand-lockup">
+        <div class="brand-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <h1 class="brand-title">Ev'ryday Fabrics</h1>
+      </div>
+
+      <p class="brand-subtitle">From the OG of European Brocade and Haute Couture Fabrics</p>
+
       <!-- Black Friday Date Badge -->
-      <div class="mb-5">
-        <span id="sale-badge" class="inline-block bg-charcoal text-white text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] px-4 py-2 rounded-full">
-          SPECIAL BLACK FRIDAY 2026 &bull; 27TH NOV &ndash; 4TH DEC 2026
-        </span>
+      <div class="sale-badge-wrap">
+        <span class="sale-badge">SPECIAL BLACK FRIDAY 2026 &bull; 27TH NOV &ndash; 4TH DEC</span>
       </div>
 
-      <!-- Main Offer Headline & Secondary Offer Badge -->
-      <h2 id="main-offer" class="font-serif text-4xl sm:text-5xl font-bold text-charcoal tracking-tight leading-tight">
-        10% OFF All Purchases
-      </h2>
-      <div class="mt-2.5 mb-7">
-        <span id="secondary-offer" class="inline-block bg-sand border border-champagne/40 text-charcoal text-sm sm:text-base font-semibold px-4 py-1.5 rounded-full">
-          Up to 20% OFF Selected Fabrics
-        </span>
-      </div>
+      <!-- Main Offer & Secondary Offer -->
+      <h2 class="main-offer">10% OFF All Purchases</h2>
+      <p class="secondary-offer">Up to 20% OFF Selected Fabrics</p>
 
-      <!-- Primary Obsidian WhatsApp Button -->
-      <div class="flex justify-center">
-        <button
-          type="button"
-          id="hero-whatsapp-btn"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-charcoal hover:bg-waGreen active:scale-[0.99] text-white font-semibold text-sm sm:text-base px-8 py-4 rounded-2xl shadow-xs transition-all cursor-pointer"
-        >
-          <!-- WhatsApp Icon -->
-          <svg class="w-5 h-5 fill-current shrink-0 text-champagne" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.926 9.926 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.905 9.905 0 0 0 12.031 2zm5.816 14.27c-.245.69-1.425 1.32-1.976 1.402-.505.075-1.145.107-1.848-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.158 1.028-2.452.27-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.636 2.036 1.124 1.002 2.072 1.313 2.366 1.46.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.171 1.401z"/>
-          </svg>
-          <span id="hero-btn-label">Shop on WhatsApp</span>
-        </button>
-      </div>
+      <!-- Primary WhatsApp CTA Pill Button -->
+      <a
+        href="https://wa.me/2348102405014?text=Hi%20Ev'ryday%20Fabrics%2C%20I'd%20like%20to%20shop%20from%20your%20Black%20Friday%202026%20Sale%20(10%25%20OFF%20all%20purchases%2C%20up%20to%2020%25%20OFF%20selected%20fabrics)."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="wa-btn"
+        onclick="trackWhatsAppContact('Hero — General Black Friday Catalogue')"
+      >
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.926 9.926 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.905 9.905 0 0 0 12.031 2zm5.816 14.27c-.245.69-1.425 1.32-1.976 1.402-.505.075-1.145.107-1.848-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.158 1.028-2.452.27-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.636 2.036 1.124 1.002 2.072 1.313 2.366 1.46.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.171 1.401z"/>
+        </svg>
+        <span>Shop on WhatsApp</span>
+      </a>
 
     </div>
   </header>
 
   <!-- =====================================================================
-       2. MAIN SECTION — 6 MAJOR FABRIC SELECTIONS (SINGLE-COLUMN FEED)
+       2. MAIN CATALOGUE — 6 MAJOR FABRIC SELECTIONS (2-COLUMN GRID)
   ====================================================================== -->
-  <main class="max-w-[560px] mx-auto px-4 sm:px-5 py-10 sm:py-12">
-    <div id="selections-grid" class="grid grid-cols-1 gap-7">
-      <!-- Rendered cleanly from SITE_CONFIG.SELECTIONS -->
+  <main class="catalogue-section">
+    <div class="catalogue-grid">
+
+      <!-- Card 1: Jacquard & Brocades -->
+      <article class="fabric-card">
+        <div class="card-media">
+          <span class="discount-pill">UP TO 20% OFF</span>
+          <img
+            src="IMG_4172.jpg"
+            data-base="IMG_4172"
+            alt="Jacquard &amp; Brocades"
+            onerror="handleFabricImgError(this)"
+          />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Jacquard &amp; Brocades</h3>
+          <p class="card-featured">ALICE &bull; MANON &bull; Mira &bull; Rayeen</p>
+          <p class="card-price">From &#8358;27,000 / yard</p>
+          <a
+            href="https://wa.me/2348102405014?text=Hi%20Ev'ryday%20Fabrics%2C%20I'd%20like%20to%20shop%20Jacquard%20%26%20Brocades%20from%20your%20Black%20Friday%202026%20Sale%20(Up%20to%2020%25%20OFF)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wa-btn card-wa-btn"
+            onclick="trackWhatsAppContact('Jacquard & Brocades')"
+          >
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.926 9.926 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.905 9.905 0 0 0 12.031 2zm5.816 14.27c-.245.69-1.425 1.32-1.976 1.402-.505.075-1.145.107-1.848-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.158 1.028-2.452.27-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.636 2.036 1.124 1.002 2.072 1.313 2.366 1.46.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.171 1.401z"/>
+            </svg>
+            <span>Shop on WhatsApp</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2: Hand-Beaded & Sequin Fabrics -->
+      <article class="fabric-card">
+        <div class="card-media">
+          <span class="discount-pill">10% &ndash; 20% OFF</span>
+          <img
+            src="IMG_4173.jpg"
+            data-base="IMG_4173"
+            alt="Hand-Beaded &amp; Sequin Fabrics"
+            onerror="handleFabricImgError(this)"
+          />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Hand-Beaded &amp; Sequin Fabrics</h3>
+          <p class="card-featured">Luma Light &bull; ROSSE &bull; AYUMI</p>
+          <p class="card-price">From &#8358;25,000 / yard</p>
+          <a
+            href="https://wa.me/2348102405014?text=Hi%20Ev'ryday%20Fabrics%2C%20I'd%20like%20to%20shop%20Hand-Beaded%20%26%20Sequin%20Fabrics%20from%20your%20Black%20Friday%202026%20Sale%20(10%25%20%E2%80%93%2020%25%20OFF)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wa-btn card-wa-btn"
+            onclick="trackWhatsAppContact('Hand-Beaded & Sequin Fabrics')"
+          >
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.926 9.926 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.905 9.905 0 0 0 12.031 2zm5.816 14.27c-.245.69-1.425 1.32-1.976 1.402-.505.075-1.145.107-1.848-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.158 1.028-2.452.27-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.636 2.036 1.124 1.002 2.072 1.313 2.366 1.46.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.171 1.401z"/>
+            </svg>
+            <span>Shop on WhatsApp</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 3: Tweed -->
+      <article class="fabric-card">
+        <div class="card-media">
+          <span class="discount-pill">10% &ndash; 20% OFF</span>
+          <img
+            src="IMG_4171.jpg"
+            data-base="IMG_4171"
+            alt="Tweed"
+            loading="lazy"
+            onerror="handleFabricImgError(this)"
+          />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Tweed</h3>
+          <p class="card-featured">Kavira &bull; Kavelo &bull; Gyoku</p>
+          <p class="card-price">From &#8358;15,000 / yard</p>
+          <a
+            href="https://wa.me/2348102405014?text=Hi%20Ev'ryday%20Fabrics%2C%20I'd%20like%20to%20shop%20Tweed%20from%20your%20Black%20Friday%202026%20Sale%20(10%25%20%E2%80%93%2020%25%20OFF)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wa-btn card-wa-btn"
+            onclick="trackWhatsAppContact('Tweed')"
+          >
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.926 9.926 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.905 9.905 0 0 0 12.031 2zm5.816 14.27c-.245.69-1.425 1.32-1.976 1.402-.505.075-1.145.107-1.848-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.158 1.028-2.452.27-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.636 2.036 1.124 1.002 2.072 1.313 2.366 1.46.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.171 1.401z"/>
+            </svg>
+            <span>Shop on WhatsApp</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 4: Liquid Organza -->
+      <article class="fabric-card">
+        <div class="card-media">
+          <span class="discount-pill">10% OFF</span>
+          <img
+            src="IMG_4170.jpg"
+            data-base="IMG_4170"
+            alt="Liquid Organza"
+            loading="lazy"
+            onerror="handleFabricImgError(this)"
+          />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Liquid Organza</h3>
+          <p class="card-featured">Green &bull; Cream &bull; Silver Liquid Organza</p>
+          <p class="card-price">From &#8358;25,000 / yard</p>
+          <a
+            href="https://wa.me/2348102405014?text=Hi%20Ev'ryday%20Fabrics%2C%20I'd%20like%20to%20shop%20Liquid%20Organza%20from%20your%20Black%20Friday%202026%20Sale%20(10%25%20OFF)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wa-btn card-wa-btn"
+            onclick="trackWhatsAppContact('Liquid Organza')"
+          >
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.926 9.926 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.905 9.905 0 0 0 12.031 2zm5.816 14.27c-.245.69-1.425 1.32-1.976 1.402-.505.075-1.145.107-1.848-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.158 1.028-2.452.27-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.636 2.036 1.124 1.002 2.072 1.313 2.366 1.46.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.171 1.401z"/>
+            </svg>
+            <span>Shop on WhatsApp</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 5: Pastel Rosette 3D Lace -->
+      <article class="fabric-card">
+        <div class="card-media">
+          <span class="discount-pill">10% &ndash; 20% OFF</span>
+          <img
+            src="IMG_4175.jpg"
+            data-base="IMG_4175"
+            alt="Pastel Rosette 3D Lace"
+            loading="lazy"
+            onerror="handleFabricImgError(this)"
+          />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Pastel Rosette 3D Lace</h3>
+          <p class="card-featured">VAJRA &bull; AYANA &bull; Dara</p>
+          <p class="card-price">From &#8358;17,000 / yard</p>
+          <a
+            href="https://wa.me/2348102405014?text=Hi%20Ev'ryday%20Fabrics%2C%20I'd%20like%20to%20shop%20Pastel%20Rosette%203D%20Lace%20from%20your%20Black%20Friday%202026%20Sale%20(10%25%20%E2%80%93%2020%25%20OFF)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wa-btn card-wa-btn"
+            onclick="trackWhatsAppContact('Pastel Rosette 3D Lace')"
+          >
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.926 9.926 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.905 9.905 0 0 0 12.031 2zm5.816 14.27c-.245.69-1.425 1.32-1.976 1.402-.505.075-1.145.107-1.848-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.158 1.028-2.452.27-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.636 2.036 1.124 1.002 2.072 1.313 2.366 1.46.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.171 1.401z"/>
+            </svg>
+            <span>Shop on WhatsApp</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 6: Iridescent Fabrics -->
+      <article class="fabric-card">
+        <div class="card-media">
+          <span class="discount-pill">10% &ndash; 20% OFF</span>
+          <img
+            src="IMG_4179.jpg"
+            data-base="IMG_4179"
+            alt="Iridescent Fabrics"
+            loading="lazy"
+            onerror="handleFabricImgError(this)"
+          />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Iridescent Fabrics</h3>
+          <p class="card-featured">Abigail (Purple, Gold/Magenta &amp; Bronze)</p>
+          <p class="card-price">From &#8358;15,000 / yard</p>
+          <a
+            href="https://wa.me/2348102405014?text=Hi%20Ev'ryday%20Fabrics%2C%20I'd%20like%20to%20shop%20Iridescent%20Fabrics%20from%20your%20Black%20Friday%202026%20Sale%20(10%25%20%E2%80%93%2020%25%20OFF)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wa-btn card-wa-btn"
+            onclick="trackWhatsAppContact('Iridescent Fabrics')"
+          >
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.926 9.926 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.905 9.905 0 0 0 12.031 2zm5.816 14.27c-.245.69-1.425 1.32-1.976 1.402-.505.075-1.145.107-1.848-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.158 1.028-2.452.27-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.636 2.036 1.124 1.002 2.072 1.313 2.366 1.46.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.171 1.401z"/>
+            </svg>
+            <span>Shop on WhatsApp</span>
+          </a>
+        </div>
+      </article>
+
     </div>
   </main>
 
   <!-- =====================================================================
-       3. FOOTER
+       3. MINIMAL FOOTER
   ====================================================================== -->
-  <footer class="border-t border-borderWarm bg-ivory py-10 sm:py-12 px-4 sm:px-5 text-center">
-    <div class="max-w-[560px] mx-auto">
-<!-- ... existing code ... -->
-    const SITE_CONFIG = {
-      WHATSAPP_NUMBER: "2348102405014",
-      META_PIXEL_ID: "2377114263026153",
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">
+        Minimum order: 5 yards &bull; Nationwide &amp; international delivery &bull; Offer ends December 4th, 2026
+      </p>
+      <a
+        href="https://wa.me/2348102405014?text=Hi%20Ev'ryday%20Fabrics%2C%20I'd%20like%20to%20shop%20from%20your%20Black%20Friday%202026%20Sale%20(10%25%20OFF%20all%20purchases%2C%20up%20to%2020%25%20OFF%20selected%20fabrics)."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="wa-btn"
+        onclick="trackWhatsAppContact('Footer — General Black Friday Catalogue')"
+      >
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.926 9.926 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.905 9.905 0 0 0 12.031 2zm5.816 14.27c-.245.69-1.425 1.32-1.976 1.402-.505.075-1.145.107-1.848-.116-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.158 1.028-2.452.27-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.636 2.036 1.124 1.002 2.072 1.313 2.366 1.46.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.171 1.401z"/>
+        </svg>
+        <span>Shop on WhatsApp</span>
+      </a>
+      <p class="footer-copy">&copy; 2026 Ev'ryday Fabrics. All rights reserved.</p>
+    </div>
+  </footer>
 
-      BRAND_TITLE: "Ev'ryday Fabrics",
-      BRAND_SUBTITLE: "From the OG of European Brocade and Haute Couture Fabrics",
-      SALE_BADGE: "SPECIAL BLACK FRIDAY 2026 • 27TH NOV – 4TH DEC 2026",
-      MAIN_OFFER: "10% OFF All Purchases",
-      SECONDARY_OFFER: "Up to 20% OFF Selected Fabrics",
-// ... existing code ...
-    function trackWhatsAppContact(selectionName) {
-      try {
-        if (typeof window.fbq === "function") {
-          window.fbq("track", "Contact", {
-            content_name: selectionName || "Black Friday Catalogue Inquiry",
-            content_category: "Black Friday 2026 Catalogue"
-          });
-        }
-      } catch (err) {
-        console.warn("Meta Pixel Contact event skipped:", err);
-      }
-    }
-// ... existing code ...
+</body>
+</html>
